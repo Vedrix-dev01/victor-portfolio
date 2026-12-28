@@ -36,6 +36,71 @@ export function Motion() {
     window.addEventListener("scroll", onScroll, { passive: true });
     stops.push(() => window.removeEventListener("scroll", onScroll));
 
+    /* ---- Scroll-linked motion ----
+       Each tracked element gets two numbers as it crosses the screen:
+       --p runs 0 to 1 over its whole pass, --e runs 0 to 1 as it arrives.
+       The stylesheet turns those into movement, so it follows the finger. */
+    document.querySelectorAll<HTMLElement>(".case-sum, .about-body p:first-child, .scrub").forEach((el) => {
+      const text = el.textContent ?? "";
+      const words = text.split(/\s+/).filter(Boolean);
+      if (words.length < 4) return;
+      el.setAttribute("aria-label", text);
+      el.style.setProperty("--n", String(words.length));
+      el.textContent = "";
+      words.forEach((w, i) => {
+        const span = document.createElement("span");
+        span.className = "w";
+        span.setAttribute("aria-hidden", "true");
+        span.style.setProperty("--i", String(i));
+        span.textContent = w;
+        el.append(span, " ");
+      });
+      el.classList.add("scrub-on");
+    });
+    const linked = new Set<HTMLElement>();
+    const near = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) linked.add(e.target as HTMLElement);
+          else linked.delete(e.target as HTMLElement);
+        });
+        queueLinked();
+      },
+      { rootMargin: "15% 0px 15% 0px" }
+    );
+    let linkedQueued = false;
+    const clamp = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
+    const setLinked = () => {
+      linkedQueued = false;
+      const vh = window.innerHeight;
+      linked.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty("--p", clamp((vh - r.top) / (vh + r.height)).toFixed(3));
+        el.style.setProperty("--e", clamp((vh * 0.92 - r.top) / (vh * 0.5)).toFixed(3));
+      });
+    };
+    function queueLinked() {
+      if (!linkedQueued) {
+        linkedQueued = true;
+        requestAnimationFrame(setLinked);
+      }
+    }
+    document
+      .querySelectorAll<HTMLElement>(
+        ".band, .case-media, .scrub-on, .figures, .hire, .sec-pine .wrap, .more"
+      )
+      .forEach((el) => {
+        el.classList.add("linked");
+        near.observe(el);
+      });
+    window.addEventListener("scroll", queueLinked, { passive: true });
+    window.addEventListener("resize", queueLinked);
+    stops.push(() => {
+      near.disconnect();
+      window.removeEventListener("scroll", queueLinked);
+      window.removeEventListener("resize", queueLinked);
+    });
+
     /* ---- Figures count up the first time they are seen ---- */
     const counted = new IntersectionObserver(
       (entries) => {
