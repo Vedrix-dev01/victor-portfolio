@@ -4,6 +4,7 @@ import path from "path";
 import ContactForm from "./components/ContactForm";
 import { Frame, type Shot } from "./components/Frame";
 import { Effects, WorkList } from "./components/Effects";
+import { Motion } from "./components/Motion";
 import { projects, FIVERR_URL, EMAIL } from "@/lib/data";
 
 const MAILTO =
@@ -212,6 +213,14 @@ export default function Home() {
   return (
     <>
       <Effects />
+      <Motion />
+      <div className="intro" aria-hidden="true">
+        <span className="intro-word display">victor</span>
+        <span className="intro-live">
+          <i className="dot" />
+          {live.length} projects live
+        </span>
+      </div>
       <nav className="nav">
         <div className="wrap nav-in">
           <a href="#top" className="brand">victor</a>
@@ -229,6 +238,7 @@ export default function Home() {
       </nav>
 
       <header id="top" className="hero">
+        <canvas className="hero-field" aria-hidden="true" />
         <div className="wrap">
           <h1 className="display" aria-label="I build and ship apps, websites and AI agents.">
             {["I build and ship", "apps, websites", "and AI agents."].map((line, i) => (
@@ -393,7 +403,7 @@ export default function Home() {
           <dl className="figures">
             {figures.map((f) => (
               <div key={f.label}>
-                <dt>{f.n}</dt>
+                <dt data-count={f.n}>{f.n}</dt>
                 <dd>{f.label}</dd>
               </div>
             ))}
