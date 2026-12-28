@@ -250,14 +250,14 @@ export function Effects() {
       const below: HTMLElement[] = [];
       // Near the top of the page, only content that starts below the screen animates.
       document
-        .querySelectorAll<HTMLElement>(".card, .jobs li, .sec h2, .sec-lede, .more-h, .stage-note")
+        .querySelectorAll<HTMLElement>(".card, .jobs li, .sec h2, .sec-lede, .more-h, .stage-note, .case, .figures > div, .about-body")
         .forEach((el) => {
           if (el.getBoundingClientRect().top >= vh) below.push(el);
         });
       // These sit far down the page in sections the browser has not laid out yet,
       // so they are marked without measuring them.
       document
-        .querySelectorAll<HTMLElement>(".svc-item, .more-item, .way")
+        .querySelectorAll<HTMLElement>(".svc-item, .more-item, .way, .hire-item")
         .forEach((el) => below.push(el));
       below.forEach((el) => {
         el.classList.add("rv");
