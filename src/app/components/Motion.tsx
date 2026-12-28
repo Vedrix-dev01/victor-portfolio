@@ -10,7 +10,11 @@ export function Motion() {
   const cur = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Phones in battery-saver mode report "reduce motion". They still get the
+    // signal field, the counters and the progress line, which change colour and
+    // numbers in place; only effects that move things across the screen stop.
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const touch = !window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const stops: (() => void)[] = [];
     const root = document.documentElement;
 
@@ -79,7 +83,7 @@ export function Motion() {
       lean = null;
     };
     const onMove = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
+      if (e.pointerType !== "mouse" || calm) return;
       const t = e.target as Element | null;
       tx = e.clientX;
       ty = e.clientY;
@@ -177,7 +181,7 @@ export function Motion() {
         if (!visible || !base) return;
         const t = now / 1000;
         if (t > nextAuto) {
-          nextAuto = t + 2.2 + Math.random() * 1.2;
+          nextAuto = t + (touch ? 1.3 + Math.random() * 0.7 : 2.2 + Math.random() * 1.2);
           pulses.push({
             x: xs[Math.floor(Math.random() * xs.length)] ?? 0,
             y: ys[Math.floor(Math.random() * ys.length)] ?? 0,
@@ -249,6 +253,23 @@ export function Motion() {
         const r = hero.getBoundingClientRect();
         pulses.push({ x: e.clientX - r.left, y: e.clientY - r.top, t0: performance.now() / 1000, gain: 1 });
       };
+      // On phones, scrolling sends signals out from the edge the page moves toward.
+      let lastScrollPulse = 0;
+      let lastScrollY = window.scrollY;
+      const onFieldScroll = () => {
+        const y = window.scrollY;
+        const t = performance.now() / 1000;
+        if (visible && t - lastScrollPulse > 0.35 && Math.abs(y - lastScrollY) > 24) {
+          lastScrollPulse = t;
+          const r = hero.getBoundingClientRect();
+          const inView = Math.min(Math.max(window.innerHeight * 0.55 - r.top, 0), h);
+          pulses.push({ x: Math.random() * w, y: inView, t0: t, gain: 0.9 });
+          wake();
+        }
+        lastScrollY = y;
+      };
+      if (touch) window.addEventListener("scroll", onFieldScroll, { passive: true });
+      stops.push(() => window.removeEventListener("scroll", onFieldScroll));
       let resizeQueued = 0;
       const onResize = () => {
         cancelAnimationFrame(resizeQueued);

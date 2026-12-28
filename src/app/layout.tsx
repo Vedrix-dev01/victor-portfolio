@@ -94,11 +94,11 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        {/* First visit in a tab plays the intro; later page loads skip it. */}
+        {/* The intro plays on each full page load. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{if(!sessionStorage.getItem('v-intro')){sessionStorage.setItem('v-intro','1');document.documentElement.classList.add('first')}}catch(e){}",
+              "document.documentElement.classList.add('first')",
           }}
         />
         <script

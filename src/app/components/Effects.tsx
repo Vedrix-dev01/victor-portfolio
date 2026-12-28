@@ -243,7 +243,7 @@ export function Effects() {
         document.addEventListener("pointerdown", onPress, { passive: true });
         document.addEventListener("pointerup", release, { passive: true });
         document.addEventListener("pointercancel", release, { passive: true });
-      } else {
+      } else if (!reduced) {
         document.documentElement.classList.add("mouse-motion");
       }
       const vh = window.innerHeight;
@@ -265,7 +265,8 @@ export function Effects() {
       });
     };
     let idle = 0;
-    if (!reduced) {
+    // With reduced motion the entrances still run, as fades without movement.
+    {
       const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number })
         .requestIdleCallback;
       if (ric) idle = ric(start, { timeout: 700 });
