@@ -87,7 +87,7 @@ export function Motion() {
     }
     document
       .querySelectorAll<HTMLElement>(
-        ".band, .case-media, .scrub-on, .figures, .hire, .sec-pine .wrap, .more"
+        ".band, .case-media, .scrub-on, .figures, .hire, .sec-pine .wrap, .more, .wavy, .deck"
       )
       .forEach((el) => {
         el.classList.add("linked");
@@ -101,29 +101,41 @@ export function Motion() {
       window.removeEventListener("resize", queueLinked);
     });
 
-    /* ---- Figures count up the first time they are seen ---- */
+    /* ---- Figures roll into place digit by digit, like a counter wheel ---- */
+    document.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => {
+      const value = el.dataset.count ?? "";
+      if (!/^\d+$/.test(value)) return;
+      el.setAttribute("aria-label", value);
+      el.textContent = "";
+      el.classList.add("odo");
+      [...value].forEach((ch, k) => {
+        const col = document.createElement("span");
+        col.className = "odo-col";
+        col.setAttribute("aria-hidden", "true");
+        const reel = document.createElement("span");
+        reel.className = "odo-reel";
+        reel.style.setProperty("--d", ch);
+        reel.style.setProperty("--k", String(k));
+        for (let n = 0; n < 10; n += 1) {
+          const b = document.createElement("b");
+          b.textContent = String(n);
+          reel.append(b);
+        }
+        col.append(reel);
+        el.append(col);
+      });
+    });
     const counted = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
           if (!e.isIntersecting) return;
-          const el = e.target as HTMLElement;
-          counted.unobserve(el);
-          const end = Number(el.dataset.count);
-          if (!Number.isFinite(end) || end <= 0) return;
-          const t0 = performance.now();
-          const run = (t: number) => {
-            const k = Math.min(1, (t - t0) / 1100);
-            const eased = 1 - Math.pow(1 - k, 3);
-            el.textContent = String(Math.round(end * eased));
-            if (k < 1) requestAnimationFrame(run);
-          };
-          el.textContent = "0";
-          requestAnimationFrame(run);
+          counted.unobserve(e.target);
+          e.target.classList.add("odo-on");
         });
       },
       { threshold: 0.6 }
     );
-    document.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => counted.observe(el));
+    document.querySelectorAll<HTMLElement>(".odo").forEach((el) => counted.observe(el));
     stops.push(() => counted.disconnect());
 
     /* ---- Mouse only: cursor label and leaning buttons ---- */

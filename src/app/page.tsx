@@ -166,6 +166,7 @@ const studies: Study[] = [
 
 const flagship = new Set(studies.flatMap((c) => [c.media.web, ...(c.media.phones ?? [])]));
 const archive = workItems.filter((p) => !flagship.has(p.name));
+const deck = archive.filter((p) => p.shot?.kind === "web" && p.name !== "RANT.Passport").slice(0, 4);
 const mobileCount = workItems.filter((p) => p.group === "Mobile apps").length;
 const figures = [
   { n: String(live.length), label: "projects live right now, each with its link below" },
@@ -215,11 +216,19 @@ export default function Home() {
       <Effects />
       <Motion />
       <div className="intro" aria-hidden="true">
+        <span className="intro-orbit">
+          {[0, 1, 2, 3, 4, 5, 6, 7].map((k) => (
+            <i key={k} style={{ "--k": k } as React.CSSProperties} />
+          ))}
+        </span>
         <span className="intro-word display">victor</span>
         <span className="intro-live">
           <i className="dot" />
           {live.length} projects live
         </span>
+        <svg className="intro-wave" viewBox="0 0 1200 100" preserveAspectRatio="none">
+          <path d="M0 0 H1200 V50 C1100 110,1000 -10,900 50 C800 110,700 -10,600 50 C500 110,400 -10,300 50 C200 110,100 -10,0 50 Z" />
+        </svg>
       </div>
       <nav className="nav">
         <div className="wrap nav-in">
@@ -437,6 +446,13 @@ export default function Home() {
         <div className="wrap">
           <h2 className="display">More shipped work</h2>
           <p className="sec-lede">Every project below is live. Open any of them and try it.</p>
+          <div className="deck" aria-hidden="true">
+            {deck.map((d, k) => (
+              <div key={d.name} className="deck-card" style={{ "--k": k } as React.CSSProperties}>
+                <Image src={`/shots/${d.shot!.file}`} alt="" fill sizes="(max-width: 767px) 60vw, 420px" />
+              </div>
+            ))}
+          </div>
           <WorkList items={archive} />
 
           <h3 className="more-h">More client work</h3>
@@ -509,7 +525,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="contact" className="sec sec-pine">
+      <section id="contact" className="sec sec-pine wavy">
+        <svg className="wave-top" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 100 H1200 V50 C1100 110,1000 -10,900 50 C800 110,700 -10,600 50 C500 110,400 -10,300 50 C200 110,100 -10,0 50 Z" />
+        </svg>
         <div className="wrap contact-grid">
           <div>
             <h2 className="display">Tell me where it is stuck</h2>

@@ -1929,3 +1929,157 @@ button,
     overflow-x: clip;
   }
 }
+
+
+/* ================= Flow: liquid edges, rolling digits, fanned deck ================= */
+
+/* Counter wheels for the three figures. */
+.odo {
+  display: inline-flex;
+}
+.odo-col {
+  display: inline-block;
+  height: 0.95em;
+  overflow: hidden;
+}
+.odo-reel {
+  display: block;
+  line-height: 0.95;
+  text-align: center;
+}
+.odo-reel b {
+  display: block;
+  height: 0.95em;
+  font-weight: inherit;
+}
+.odo-on .odo-reel {
+  transform: translateY(calc(var(--d) * -10%));
+  transition: transform 1.5s cubic-bezier(0.2, 0.9, 0.2, 1.06) calc(var(--k) * 140ms);
+}
+
+/* A wavy edge leads the closing section in and settles flat as it arrives. */
+.wavy {
+  position: relative;
+}
+.wave-top {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 1px);
+  width: 200%;
+  height: 72px;
+  fill: var(--pine);
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  transform: translate3d(calc(var(--p, 0.5) * -50%), 0, 0) scale(1, calc(1.5 - var(--e, 1) * 1.45));
+}
+
+/* A hand of project screens that fans open as it comes up the page. */
+.deck {
+  position: relative;
+  height: clamp(190px, 46vw, 330px);
+  margin: 36px 0 8px;
+  overflow-x: clip;
+}
+.deck-card {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(46%, 400px);
+  aspect-ratio: 16 / 10;
+  margin-left: calc(min(46%, 400px) / -2);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--mist);
+  border: 1px solid var(--mist);
+  box-shadow: 0 18px 40px -18px rgba(15, 31, 24, 0.45);
+  transform-origin: 50% 180%;
+  transform: translateX(calc((var(--k) - 1.5) * var(--e, 1) * 30%))
+    rotate(calc((var(--k) - 1.5) * (1deg + var(--e, 1) * 4.5deg)));
+}
+.deck-card img {
+  object-fit: cover;
+  object-position: top center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Intro: dots circle the name, then the dark screen pours away. */
+  .intro-orbit {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0;
+    height: 0;
+    animation: orbit-spin 1.6s cubic-bezier(0.3, 0, 0.2, 1) forwards;
+  }
+  .intro-orbit i {
+    position: absolute;
+    left: -6px;
+    top: -6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--live-bright);
+    transform: rotate(calc(var(--k) * 45deg)) translateY(calc(clamp(110px, 30vw, 300px) * -1)) scale(0);
+    animation: orbit-pop 1.5s var(--spring) calc(var(--k) * 45ms) forwards;
+  }
+  .intro-orbit i:nth-child(odd) {
+    background: var(--paper);
+    width: 8px;
+    height: 8px;
+  }
+  .first .intro {
+    animation: intro-lift 0.9s cubic-bezier(0.7, 0, 0.2, 1) 1.5s forwards;
+  }
+  .intro-wave {
+    position: absolute;
+    left: 0;
+    top: calc(100% - 1px);
+    width: 200%;
+    height: 22vh;
+    fill: var(--pine);
+    animation: wave-run 2.4s linear forwards;
+  }
+  .first .hero h1 .ln > span {
+    animation-delay: calc(1.95s + var(--i) * 80ms);
+  }
+  .first .hero-sub {
+    animation-delay: 2.2s;
+  }
+  .first .hero-cta {
+    animation-delay: 2.3s;
+  }
+  .first .stage-web {
+    animation-delay: 2s;
+  }
+  .first .stage-phone {
+    animation-delay: 2.3s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-orbit,
+  .intro-wave {
+    display: none;
+  }
+}
+@keyframes orbit-spin {
+  to {
+    transform: rotate(200deg);
+  }
+}
+@keyframes orbit-pop {
+  0% {
+    transform: rotate(calc(var(--k) * 45deg)) translateY(calc(clamp(110px, 30vw, 300px) * -1)) scale(0);
+  }
+  35%,
+  70% {
+    transform: rotate(calc(var(--k) * 45deg)) translateY(calc(clamp(110px, 30vw, 300px) * -1)) scale(1);
+  }
+  100% {
+    transform: rotate(calc(var(--k) * 45deg)) translateY(0) scale(0);
+  }
+}
+@keyframes wave-run {
+  to {
+    transform: translateX(-50%);
+  }
+}
