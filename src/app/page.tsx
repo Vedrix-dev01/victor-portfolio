@@ -225,10 +225,15 @@ export default function Home() {
         <div className="wrap nav-in">
           <a href="#top" className="brand">victor</a>
           <div className="nav-links">
-            <a href="#cases">Case studies</a>
+            <a href="#cases">
+              Case<span className="nav-long"> studies</span>
+              <span className="nav-short">s</span>
+            </a>
             <a href="#work">Work</a>
-            <a href="#services">Hire me</a>
-            <a href="#about">About</a>
+            <a href="#services">
+              Hire<span className="nav-long"> me</span>
+            </a>
+            <a href="#about" className="nav-wide">About</a>
             <a href="#contact">Contact</a>
           </div>
           <a href="#contact" className="btn btn-ink btn-sm nav-cta">
