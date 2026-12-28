@@ -226,9 +226,11 @@ export default function Home() {
           <i className="dot" />
           {live.length} projects live
         </span>
-        <svg className="intro-wave" viewBox="0 0 1200 100" preserveAspectRatio="none">
+        <span className="intro-wave">
+          <svg viewBox="0 0 1200 100" preserveAspectRatio="none">
           <path d="M0 0 H1200 V50 C1100 110,1000 -10,900 50 C800 110,700 -10,600 50 C500 110,400 -10,300 50 C200 110,100 -10,0 50 Z" />
         </svg>
+        </span>
       </div>
       <nav className="nav">
         <div className="wrap nav-in">
@@ -526,9 +528,11 @@ export default function Home() {
       </section>
 
       <section id="contact" className="sec sec-pine wavy">
-        <svg className="wave-top" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true">
+        <div className="wave-top" aria-hidden="true">
+          <svg viewBox="0 0 1200 100" preserveAspectRatio="none">
           <path d="M0 100 H1200 V50 C1100 110,1000 -10,900 50 C800 110,700 -10,600 50 C500 110,400 -10,300 50 C200 110,100 -10,0 50 Z" />
         </svg>
+        </div>
         <div className="wrap contact-grid">
           <div>
             <h2 className="display">Tell me where it is stuck</h2>

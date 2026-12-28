@@ -1964,13 +1964,20 @@ button,
 .wave-top {
   position: absolute;
   left: 0;
+  right: 0;
   bottom: calc(100% - 1px);
-  width: 200%;
   height: 72px;
-  fill: var(--pine);
+  overflow: hidden;
   pointer-events: none;
   transform-origin: 50% 100%;
-  transform: translate3d(calc(var(--p, 0.5) * -50%), 0, 0) scale(1, calc(1.5 - var(--e, 1) * 1.45));
+  transform: scale(1, calc(1.5 - var(--e, 1) * 1.45));
+}
+.wave-top svg {
+  display: block;
+  width: 200%;
+  height: 100%;
+  fill: var(--pine);
+  transform: translate3d(calc(var(--p, 0.5) * -50%), 0, 0);
 }
 
 /* A hand of project screens that fans open as it comes up the page. */
@@ -2033,9 +2040,15 @@ button,
   .intro-wave {
     position: absolute;
     left: 0;
+    right: 0;
     top: calc(100% - 1px);
-    width: 200%;
     height: 22vh;
+    overflow: hidden;
+  }
+  .intro-wave svg {
+    display: block;
+    width: 200%;
+    height: 100%;
     fill: var(--pine);
     animation: wave-run 2.4s linear forwards;
   }
@@ -2082,4 +2095,9 @@ button,
   to {
     transform: translateX(-50%);
   }
+}
+
+/* Nothing may widen the page on a phone. */
+html {
+  overflow-x: clip;
 }
