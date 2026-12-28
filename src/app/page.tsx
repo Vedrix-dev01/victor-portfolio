@@ -311,6 +311,23 @@ export default function Home() {
         </div>
       </header>
 
+      <div className="band" aria-hidden="true">
+        <div className="band-row band-a">
+          {[0, 1, 2].map((k) => (
+            <span key={k}>
+              Web apps <i /> Mobile apps <i /> Websites <i /> AI agents <i />
+            </span>
+          ))}
+        </div>
+        <div className="band-row band-b">
+          {[0, 1, 2].map((k) => (
+            <span key={k}>
+              Built from scratch <i /> Fixed and launched <i /> On your own domain <i />
+            </span>
+          ))}
+        </div>
+      </div>
+
       <section id="cases" className="sec">
         <div className="wrap">
           <h2 className="display">Four projects, start to finish</h2>

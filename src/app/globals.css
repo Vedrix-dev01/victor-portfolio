@@ -1823,3 +1823,109 @@ button,
     transition: opacity 0.5s ease var(--beat, 0ms);
   }
 }
+
+
+/* ================= Scroll-linked motion ================= */
+
+/* Two lines of type that slide past each other as the page scrolls. */
+.band {
+  overflow: hidden;
+  padding: 28px 0 8px;
+  border-top: 1px solid var(--mist);
+}
+.band-row {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  font-stretch: 122%;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  font-size: clamp(40px, 9vw, 104px);
+  will-change: transform;
+}
+.band-row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32em;
+  padding-right: 0.32em;
+}
+.band-row i {
+  width: 0.2em;
+  height: 0.2em;
+  border-radius: 50%;
+  background: var(--live);
+  flex: none;
+}
+.band-a {
+  transform: translate3d(calc(var(--p, 0.3) * -34%), 0, 0);
+}
+.band-b {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ink);
+  transform: translate3d(calc(-36% + var(--p, 0.3) * 34%), 0, 0);
+}
+.band-b i {
+  background: none;
+  border: 1.5px solid var(--ink);
+}
+
+/* Sentences fill in word by word as they come up the screen. */
+.scrub-on .w {
+  opacity: clamp(0.2, calc(var(--e, 1) * (var(--n) + 5) - var(--i)), 1);
+}
+
+/* Case study screens grow into place and their parts drift at different speeds. */
+.case-media.linked {
+  scale: calc(0.9 + var(--e, 1) * 0.1);
+  transform-origin: 50% 100%;
+}
+.case-media.linked .case-phone:nth-child(1) {
+  translate: 0 calc((0.5 - var(--p, 0.5)) * 56px);
+}
+.case-media.linked .case-phone:nth-child(2) {
+  translate: 0 calc((var(--p, 0.5) - 0.5) * 56px);
+}
+.case-media.linked .browser-view img {
+  scale: 1.1;
+  transform-origin: 50% 0;
+  translate: 0 calc(var(--p, 0) * -8%);
+}
+.case-media.linked .case-flow li {
+  translate: calc((1 - var(--e, 1)) * 36px) 0;
+}
+.case-media.linked .case-flow li:nth-child(even) {
+  translate: calc((1 - var(--e, 1)) * -36px) 0;
+}
+
+/* The three figures rise at their own pace. */
+.figures.linked > div:nth-child(1) {
+  translate: 0 calc((1 - var(--e, 1)) * 24px);
+}
+.figures.linked > div:nth-child(2) {
+  translate: 0 calc((1 - var(--e, 1)) * 56px);
+}
+.figures.linked > div:nth-child(3) {
+  translate: 0 calc((1 - var(--e, 1)) * 88px);
+}
+
+/* Ways to hire come in from alternate sides on phones. */
+@media (max-width: 899px) {
+  .hire.linked .hire-item:nth-child(odd) {
+    translate: calc((1 - var(--e, 1)) * -40px) 0;
+  }
+  .hire.linked .hire-item:nth-child(even) {
+    translate: calc((1 - var(--e, 1)) * 40px) 0;
+  }
+}
+
+/* The closing section opens up as it arrives. */
+.sec-pine .wrap.linked h2 {
+  scale: calc(0.86 + var(--e, 1) * 0.14);
+  transform-origin: 0 100%;
+}
+@media (max-width: 899px) {
+  .hire.linked {
+    overflow-x: clip;
+  }
+}
