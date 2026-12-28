@@ -1751,4 +1751,7 @@ button,
   .nav-short {
     display: inline;
   }
+  .nav-short::after {
+    content: "s";
+  }
 }

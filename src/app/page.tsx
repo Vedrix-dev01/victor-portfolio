@@ -227,7 +227,7 @@ export default function Home() {
           <div className="nav-links">
             <a href="#cases">
               Case<span className="nav-long"> studies</span>
-              <span className="nav-short">s</span>
+              <span className="nav-short" />
             </a>
             <a href="#work">Work</a>
             <a href="#services">
