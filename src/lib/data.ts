@@ -230,13 +230,6 @@ export const projects = [
     href: null,
   },
   {
-    tag: "SAAS",
-    name: "Arabic-first CRM Platform",
-    desc: "Multi-tenant SaaS built from Figma with full Arabic RTL and dark mode: dashboard, contacts, pipeline and deals, and conversations, self-hosted with Docker Compose on the client's own server. First two stages delivered and approved.",
-    stack: ["Postgres RLS · Logto", "Docker Compose"],
-    href: null,
-  },
-  {
     tag: "AI AGENT · IN PROGRESS",
     name: "Client Support Agent",
     desc: "AI client support agent for a tax and advisory firm, set up on firm-owned accounts in coordination with the firm's IT provider.",
